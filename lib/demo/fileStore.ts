@@ -10,54 +10,76 @@ interface DemoDatabase {
   transactions: Transaction[];
 }
 
+declare global {
+  // eslint-disable-next-line no-var
+  var demoDbCache: DemoDatabase | undefined;
+}
+
+const isVercel = process.env.VERCEL === '1' || process.env.AWS_LAMBDA_FUNCTION_NAME !== undefined;
+
 const DATA_DIR = process.env.DATA_DIR 
   ? path.resolve(process.env.DATA_DIR) 
+  : isVercel 
+  ? path.join('/tmp', 'bolsaati-data')
   : path.resolve(process.cwd(), 'data');
 
 const DATA_FILE = path.join(DATA_DIR, 'demo_db.json');
 
-// In-memory cache to guarantee fast access and atomic operations
-let inMemoryDb: DemoDatabase | null = null;
+// In-memory cache to guarantee fast access and atomic operations across serverless invocations
+let inMemoryDb: DemoDatabase | null = global.demoDbCache || null;
 let writeQueue: Promise<void> = Promise.resolve();
 
 function ensureDataDirectory() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+  } catch (e) {
+    console.warn('Could not create data directory, relying on in-memory storage:', e);
   }
 }
 
 function loadDatabase(): DemoDatabase {
   if (inMemoryDb) {
+    global.demoDbCache = inMemoryDb;
     return inMemoryDb;
   }
 
   ensureDataDirectory();
 
-  if (fs.existsSync(DATA_FILE)) {
-    try {
+  try {
+    if (fs.existsSync(DATA_FILE)) {
       const raw = fs.readFileSync(DATA_FILE, 'utf-8');
       inMemoryDb = JSON.parse(raw);
+      global.demoDbCache = inMemoryDb!;
       return inMemoryDb!;
-    } catch (e) {
-      console.warn('Failed to parse existing demo_db.json, re-seeding:', e);
     }
+  } catch (e) {
+    console.warn('Failed to parse existing demo_db.json, re-seeding:', e);
   }
 
   const initial = getInitialSeedData();
   inMemoryDb = initial;
+  global.demoDbCache = initial;
   saveDatabaseSync(initial);
   return inMemoryDb;
 }
 
 function saveDatabaseSync(db: DemoDatabase) {
-  ensureDataDirectory();
-  const tempFile = `${DATA_FILE}.tmp.${Date.now()}`;
-  fs.writeFileSync(tempFile, JSON.stringify(db, null, 2), 'utf-8');
-  fs.renameSync(tempFile, DATA_FILE);
+  try {
+    ensureDataDirectory();
+    const tempFile = `${DATA_FILE}.tmp.${Date.now()}`;
+    fs.writeFileSync(tempFile, JSON.stringify(db, null, 2), 'utf-8');
+    fs.renameSync(tempFile, DATA_FILE);
+  } catch (err) {
+    // In serverless / read-only environment, in-memory state remains valid
+    console.warn('Notice: Disk save skipped in read-only environment, using in-memory state:', err);
+  }
 }
 
 function persistAsync(): Promise<void> {
   if (!inMemoryDb) return Promise.resolve();
+  global.demoDbCache = inMemoryDb;
   const snapshot = JSON.parse(JSON.stringify(inMemoryDb));
   writeQueue = writeQueue.then(async () => {
     try {
@@ -66,7 +88,7 @@ function persistAsync(): Promise<void> {
       await fs.promises.writeFile(tempFile, JSON.stringify(snapshot, null, 2), 'utf-8');
       await fs.promises.rename(tempFile, DATA_FILE);
     } catch (err) {
-      console.error('Error saving demo_db.json:', err);
+      console.warn('Notice: Async disk save skipped in read-only environment, using in-memory state:', err);
     }
   });
   return writeQueue;
