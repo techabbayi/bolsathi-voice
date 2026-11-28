@@ -1,0 +1,377 @@
+import { BusinessProfile, Customer, InventoryItem, Transaction } from '@/types';
+
+export function getInitialSeedData(): {
+  business: BusinessProfile;
+  customers: Customer[];
+  inventory: InventoryItem[];
+  transactions: Transaction[];
+} {
+  const now = new Date();
+  const todayStr = now.toISOString().split('T')[0];
+
+  const getTimeToday = (hours: number, minutes: number) => {
+    const d = new Date(now);
+    d.setHours(hours, minutes, 0, 0);
+    return d.toISOString();
+  };
+
+  const getDayOffset = (offsetDays: number, hours: number = 10) => {
+    const d = new Date(now);
+    d.setDate(d.getDate() - offsetDays);
+    d.setHours(hours, 0, 0, 0);
+    return d.toISOString();
+  };
+
+  const business: BusinessProfile = {
+    id: 'biz_default',
+    name: 'Raju Tea Corner',
+    ownerName: 'Raju',
+    businessType: 'Tea stall',
+    language: 'te', // Telugu default per specification
+    currency: 'INR',
+    voiceResponseEnabled: true,
+    voiceSpeed: 1.0,
+    theme: 'light',
+    isDemoMode: true,
+    updatedAt: now.toISOString(),
+  };
+
+  const customers: Customer[] = [
+    {
+      id: 'cust_ravi',
+      name: 'Ravi',
+      phone: '9848022338',
+      balance: 200,
+      createdAt: getDayOffset(10),
+      updatedAt: getTimeToday(8, 30),
+    },
+    {
+      id: 'cust_suresh',
+      name: 'Suresh',
+      phone: '9848011223',
+      balance: 350,
+      createdAt: getDayOffset(8),
+      updatedAt: getTimeToday(9, 15),
+    },
+    {
+      id: 'cust_lakshmi',
+      name: 'Lakshmi',
+      phone: '9848033445',
+      balance: 500,
+      createdAt: getDayOffset(14),
+      updatedAt: getTimeToday(9, 45),
+    },
+    {
+      id: 'cust_anand',
+      name: 'Anand',
+      phone: '9848044556',
+      balance: 200,
+      createdAt: getDayOffset(5),
+      updatedAt: getTimeToday(11, 0),
+    },
+  ];
+
+  const inventory: InventoryItem[] = [
+    {
+      id: 'inv_milk',
+      name: 'Milk',
+      quantity: 8,
+      unit: 'litres',
+      costPrice: 50,
+      sellingPrice: 60,
+      lowStockThreshold: 4,
+      createdAt: getDayOffset(20),
+      updatedAt: getTimeToday(7, 0),
+    },
+    {
+      id: 'inv_tea_powder',
+      name: 'Tea powder',
+      quantity: 2,
+      unit: 'kg',
+      costPrice: 320,
+      sellingPrice: 400,
+      lowStockThreshold: 1,
+      createdAt: getDayOffset(20),
+      updatedAt: getTimeToday(7, 10),
+    },
+    {
+      id: 'inv_sugar',
+      name: 'Sugar',
+      quantity: 5,
+      unit: 'kg',
+      costPrice: 44,
+      sellingPrice: 52,
+      lowStockThreshold: 2,
+      createdAt: getDayOffset(20),
+      updatedAt: getTimeToday(7, 15),
+    },
+    {
+      id: 'inv_biscuits',
+      name: 'Biscuits',
+      quantity: 24,
+      unit: 'packets',
+      costPrice: 8,
+      sellingPrice: 10,
+      lowStockThreshold: 10,
+      createdAt: getDayOffset(20),
+      updatedAt: getTimeToday(7, 20),
+    },
+    {
+      id: 'inv_paper_cups',
+      name: 'Paper cups',
+      quantity: 100,
+      unit: 'pieces',
+      costPrice: 0.5,
+      sellingPrice: 1,
+      lowStockThreshold: 30,
+      createdAt: getDayOffset(20),
+      updatedAt: getTimeToday(7, 25),
+    },
+  ];
+
+  const transactions: Transaction[] = [
+    // Today's Sales: ₹800, ₹950, ₹700 (Total ₹2,450)
+    {
+      id: 'tx_sale_1',
+      type: 'sale',
+      amount: 800,
+      description: 'Morning morning tea & snack sales',
+      date: getTimeToday(8, 30),
+      source: 'voice',
+      createdAt: getTimeToday(8, 30),
+      updatedAt: getTimeToday(8, 30),
+    },
+    {
+      id: 'tx_sale_2',
+      type: 'sale',
+      amount: 950,
+      description: 'Mid-morning tea sales',
+      date: getTimeToday(11, 0),
+      source: 'voice',
+      createdAt: getTimeToday(11, 0),
+      updatedAt: getTimeToday(11, 0),
+    },
+    {
+      id: 'tx_sale_3',
+      type: 'sale',
+      amount: 700,
+      description: 'Afternoon tea sales',
+      date: getTimeToday(14, 30),
+      source: 'manual',
+      createdAt: getTimeToday(14, 30),
+      updatedAt: getTimeToday(14, 30),
+    },
+    // Today's Expenses: Milk ₹300, Tea powder ₹200, Gas ₹150 (Total ₹650)
+    {
+      id: 'tx_exp_1',
+      type: 'expense',
+      amount: 300,
+      category: 'milk_ingredients',
+      description: 'Morning fresh milk 6L',
+      date: getTimeToday(6, 45),
+      source: 'voice',
+      createdAt: getTimeToday(6, 45),
+      updatedAt: getTimeToday(6, 45),
+    },
+    {
+      id: 'tx_exp_2',
+      type: 'expense',
+      amount: 200,
+      category: 'stock_purchase',
+      description: 'Special tea powder pack',
+      date: getTimeToday(7, 15),
+      source: 'voice',
+      createdAt: getTimeToday(7, 15),
+      updatedAt: getTimeToday(7, 15),
+    },
+    {
+      id: 'tx_exp_3',
+      type: 'expense',
+      amount: 150,
+      category: 'miscellaneous',
+      description: 'Gas refill share',
+      date: getTimeToday(12, 10),
+      source: 'manual',
+      createdAt: getTimeToday(12, 10),
+      updatedAt: getTimeToday(12, 10),
+    },
+    // Credit transactions creating initial balances
+    {
+      id: 'tx_cred_ravi',
+      type: 'credit',
+      amount: 200,
+      customerId: 'cust_ravi',
+      customerName: 'Ravi',
+      description: 'Tea & snacks for office staff',
+      date: getTimeToday(8, 45),
+      source: 'voice',
+      createdAt: getTimeToday(8, 45),
+      updatedAt: getTimeToday(8, 45),
+    },
+    {
+      id: 'tx_cred_suresh',
+      type: 'credit',
+      amount: 350,
+      customerId: 'cust_suresh',
+      customerName: 'Suresh',
+      description: 'Weekly tea khata',
+      date: getDayOffset(1, 10),
+      source: 'voice',
+      createdAt: getDayOffset(1, 10),
+      updatedAt: getDayOffset(1, 10),
+    },
+    {
+      id: 'tx_cred_lakshmi',
+      type: 'credit',
+      amount: 500,
+      customerId: 'cust_lakshmi',
+      customerName: 'Lakshmi',
+      description: 'Monthly tea dues',
+      date: getDayOffset(2, 9),
+      source: 'voice',
+      createdAt: getDayOffset(2, 9),
+      updatedAt: getDayOffset(2, 9),
+    },
+    {
+      id: 'tx_cred_anand',
+      type: 'credit',
+      amount: 200,
+      customerId: 'cust_anand',
+      customerName: 'Anand',
+      description: 'Tea and biscuit packs',
+      date: getDayOffset(1, 15),
+      source: 'voice',
+      createdAt: getDayOffset(1, 15),
+      updatedAt: getDayOffset(1, 15),
+    },
+    // Prior days sales & expenses for weekly trend
+    {
+      id: 'tx_hist_sale_1',
+      type: 'sale',
+      amount: 2100,
+      description: 'Daily sales',
+      date: getDayOffset(1, 19),
+      source: 'manual',
+      createdAt: getDayOffset(1, 19),
+      updatedAt: getDayOffset(1, 19),
+    },
+    {
+      id: 'tx_hist_exp_1',
+      type: 'expense',
+      amount: 550,
+      category: 'milk_ingredients',
+      description: 'Milk & supplies',
+      date: getDayOffset(1, 8),
+      source: 'manual',
+      createdAt: getDayOffset(1, 8),
+      updatedAt: getDayOffset(1, 8),
+    },
+    {
+      id: 'tx_hist_sale_2',
+      type: 'sale',
+      amount: 2350,
+      description: 'Daily sales',
+      date: getDayOffset(2, 19),
+      source: 'manual',
+      createdAt: getDayOffset(2, 19),
+      updatedAt: getDayOffset(2, 19),
+    },
+    {
+      id: 'tx_hist_exp_2',
+      type: 'expense',
+      amount: 700,
+      category: 'stock_purchase',
+      description: 'Sugar and tea inventory',
+      date: getDayOffset(2, 9),
+      source: 'manual',
+      createdAt: getDayOffset(2, 9),
+      updatedAt: getDayOffset(2, 9),
+    },
+    {
+      id: 'tx_hist_sale_3',
+      type: 'sale',
+      amount: 1950,
+      description: 'Daily sales',
+      date: getDayOffset(3, 19),
+      source: 'manual',
+      createdAt: getDayOffset(3, 19),
+      updatedAt: getDayOffset(3, 19),
+    },
+    {
+      id: 'tx_hist_exp_3',
+      type: 'expense',
+      amount: 450,
+      category: 'milk_ingredients',
+      description: 'Milk',
+      date: getDayOffset(3, 8),
+      source: 'manual',
+      createdAt: getDayOffset(3, 8),
+      updatedAt: getDayOffset(3, 8),
+    },
+    {
+      id: 'tx_hist_sale_4',
+      type: 'sale',
+      amount: 2600,
+      description: 'Daily sales (Festival day)',
+      date: getDayOffset(4, 19),
+      source: 'manual',
+      createdAt: getDayOffset(4, 19),
+      updatedAt: getDayOffset(4, 19),
+    },
+    {
+      id: 'tx_hist_exp_4',
+      type: 'expense',
+      amount: 800,
+      category: 'milk_ingredients',
+      description: 'Extra milk & spices',
+      date: getDayOffset(4, 8),
+      source: 'manual',
+      createdAt: getDayOffset(4, 8),
+      updatedAt: getDayOffset(4, 8),
+    },
+    {
+      id: 'tx_hist_sale_5',
+      type: 'sale',
+      amount: 2200,
+      description: 'Daily sales',
+      date: getDayOffset(5, 19),
+      source: 'manual',
+      createdAt: getDayOffset(5, 19),
+      updatedAt: getDayOffset(5, 19),
+    },
+    {
+      id: 'tx_hist_exp_5',
+      type: 'expense',
+      amount: 500,
+      category: 'milk_ingredients',
+      description: 'Daily milk',
+      date: getDayOffset(5, 8),
+      source: 'manual',
+      createdAt: getDayOffset(5, 8),
+      updatedAt: getDayOffset(5, 8),
+    },
+    {
+      id: 'tx_hist_sale_6',
+      type: 'sale',
+      amount: 2050,
+      description: 'Daily sales',
+      date: getDayOffset(6, 19),
+      source: 'manual',
+      createdAt: getDayOffset(6, 19),
+      updatedAt: getDayOffset(6, 19),
+    },
+    {
+      id: 'tx_hist_exp_6',
+      type: 'expense',
+      amount: 480,
+      category: 'milk_ingredients',
+      description: 'Daily milk',
+      date: getDayOffset(6, 8),
+      source: 'manual',
+      createdAt: getDayOffset(6, 8),
+      updatedAt: getDayOffset(6, 8),
+    },
+  ];
+
+  return { business, customers, inventory, transactions };
+}

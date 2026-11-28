@@ -1,0 +1,16 @@
+{
+  "name": "Bolsaati — Voice-First AI Business Assistant",
+  "short_name": "Bolsaati",
+  "description": "Your business. Just speak. Multilingual voice business assistant for India's small vendors.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F7FC",
+  "theme_color": "#7541D8",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bolsaati-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATA_DIR=/app/data
+      # Optional MongoDB connection (Leave blank to use robust Demo Mode with zero keys)
+      - MONGODB_URI=
+      - AI_PROVIDER=
+      - AI_API_KEY=
+    volumes:
+      - bolsaati_data:/app/data
+
+volumes:
+  bolsaati_data:

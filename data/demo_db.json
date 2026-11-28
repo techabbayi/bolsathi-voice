@@ -1,0 +1,345 @@
+{
+  "business": {
+    "id": "biz_default",
+    "name": "Raju Tea Corner",
+    "ownerName": "Raju",
+    "businessType": "Tea stall",
+    "language": "te",
+    "currency": "INR",
+    "voiceResponseEnabled": true,
+    "voiceSpeed": 1,
+    "theme": "light",
+    "isDemoMode": true,
+    "updatedAt": "2026-11-28T06:33:41.759Z"
+  },
+  "customers": [
+    {
+      "id": "cust_ravi",
+      "name": "Ravi",
+      "phone": "9848022338",
+      "balance": 200,
+      "createdAt": "2026-11-18T04:30:00.000Z",
+      "updatedAt": "2026-11-28T03:00:00.000Z"
+    },
+    {
+      "id": "cust_suresh",
+      "name": "Suresh",
+      "phone": "9848011223",
+      "balance": 350,
+      "createdAt": "2026-11-20T04:30:00.000Z",
+      "updatedAt": "2026-11-28T03:45:00.000Z"
+    },
+    {
+      "id": "cust_lakshmi",
+      "name": "Lakshmi",
+      "phone": "9848033445",
+      "balance": 500,
+      "createdAt": "2026-11-14T04:30:00.000Z",
+      "updatedAt": "2026-11-28T04:15:00.000Z"
+    },
+    {
+      "id": "cust_anand",
+      "name": "Anand",
+      "phone": "9848044556",
+      "balance": 200,
+      "createdAt": "2026-11-23T04:30:00.000Z",
+      "updatedAt": "2026-11-28T05:30:00.000Z"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "inv_milk",
+      "name": "Milk",
+      "quantity": 8,
+      "unit": "litres",
+      "costPrice": 50,
+      "sellingPrice": 60,
+      "lowStockThreshold": 4,
+      "createdAt": "2026-11-08T04:30:00.000Z",
+      "updatedAt": "2026-11-28T01:30:00.000Z"
+    },
+    {
+      "id": "inv_tea_powder",
+      "name": "Tea powder",
+      "quantity": 2,
+      "unit": "kg",
+      "costPrice": 320,
+      "sellingPrice": 400,
+      "lowStockThreshold": 1,
+      "createdAt": "2026-11-08T04:30:00.000Z",
+      "updatedAt": "2026-11-28T01:40:00.000Z"
+    },
+    {
+      "id": "inv_sugar",
+      "name": "Sugar",
+      "quantity": 5,
+      "unit": "kg",
+      "costPrice": 44,
+      "sellingPrice": 52,
+      "lowStockThreshold": 2,
+      "createdAt": "2026-11-08T04:30:00.000Z",
+      "updatedAt": "2026-11-28T01:45:00.000Z"
+    },
+    {
+      "id": "inv_biscuits",
+      "name": "Biscuits",
+      "quantity": 24,
+      "unit": "packets",
+      "costPrice": 8,
+      "sellingPrice": 10,
+      "lowStockThreshold": 10,
+      "createdAt": "2026-11-08T04:30:00.000Z",
+      "updatedAt": "2026-11-28T01:50:00.000Z"
+    },
+    {
+      "id": "inv_paper_cups",
+      "name": "Paper cups",
+      "quantity": 100,
+      "unit": "pieces",
+      "costPrice": 0.5,
+      "sellingPrice": 1,
+      "lowStockThreshold": 30,
+      "createdAt": "2026-11-08T04:30:00.000Z",
+      "updatedAt": "2026-11-28T01:55:00.000Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx_sale_1",
+      "type": "sale",
+      "amount": 800,
+      "description": "Morning morning tea & snack sales",
+      "date": "2026-11-28T03:00:00.000Z",
+      "source": "voice",
+      "createdAt": "2026-11-28T03:00:00.000Z",
+      "updatedAt": "2026-11-28T03:00:00.000Z"
+    },
+    {
+      "id": "tx_sale_2",
+      "type": "sale",
+      "amount": 950,
+      "description": "Mid-morning tea sales",
+      "date": "2026-11-28T05:30:00.000Z",
+      "source": "voice",
+      "createdAt": "2026-11-28T05:30:00.000Z",
+      "updatedAt": "2026-11-28T05:30:00.000Z"
+    },
+    {
+      "id": "tx_sale_3",
+      "type": "sale",
+      "amount": 700,
+      "description": "Afternoon tea sales",
+      "date": "2026-11-28T09:00:00.000Z",
+      "source": "manual",
+      "createdAt": "2026-11-28T09:00:00.000Z",
+      "updatedAt": "2026-11-28T09:00:00.000Z"
+    },
+    {
+      "id": "tx_exp_1",
+      "type": "expense",
+      "amount": 300,
+      "category": "milk_ingredients",
+      "description": "Morning fresh milk 6L",
+      "date": "2026-11-28T01:15:00.000Z",
+      "source": "voice",
+      "createdAt": "2026-11-28T01:15:00.000Z",
+      "updatedAt": "2026-11-28T01:15:00.000Z"
+    },
+    {
+      "id": "tx_exp_2",
+      "type": "expense",
+      "amount": 200,
+      "category": "stock_purchase",
+      "description": "Special tea powder pack",
+      "date": "2026-11-28T01:45:00.000Z",
+      "source": "voice",
+      "createdAt": "2026-11-28T01:45:00.000Z",
+      "updatedAt": "2026-11-28T01:45:00.000Z"
+    },
+    {
+      "id": "tx_exp_3",
+      "type": "expense",
+      "amount": 150,
+      "category": "miscellaneous",
+      "description": "Gas refill share",
+      "date": "2026-11-28T06:40:00.000Z",
+      "source": "manual",
+      "createdAt": "2026-11-28T06:40:00.000Z",
+      "updatedAt": "2026-11-28T06:40:00.000Z"
+    },
+    {
+      "id": "tx_cred_ravi",
+      "type": "credit",
+      "amount": 200,
+      "customerId": "cust_ravi",
+      "customerName": "Ravi",
+      "description": "Tea & snacks for office staff",
+      "date": "2026-11-28T03:15:00.000Z",
+      "source": "voice",
+      "createdAt": "2026-11-28T03:15:00.000Z",
+      "updatedAt": "2026-11-28T03:15:00.000Z"
+    },
+    {
+      "id": "tx_cred_suresh",
+      "type": "credit",
+      "amount": 350,
+      "customerId": "cust_suresh",
+      "customerName": "Suresh",
+      "description": "Weekly tea khata",
+      "date": "2026-11-27T04:30:00.000Z",
+      "source": "voice",
+      "createdAt": "2026-11-27T04:30:00.000Z",
+      "updatedAt": "2026-11-27T04:30:00.000Z"
+    },
+    {
+      "id": "tx_cred_lakshmi",
+      "type": "credit",
+      "amount": 500,
+      "customerId": "cust_lakshmi",
+      "customerName": "Lakshmi",
+      "description": "Monthly tea dues",
+      "date": "2026-11-26T03:30:00.000Z",
+      "source": "voice",
+      "createdAt": "2026-11-26T03:30:00.000Z",
+      "updatedAt": "2026-11-26T03:30:00.000Z"
+    },
+    {
+      "id": "tx_cred_anand",
+      "type": "credit",
+      "amount": 200,
+      "customerId": "cust_anand",
+      "customerName": "Anand",
+      "description": "Tea and biscuit packs",
+      "date": "2026-11-27T09:30:00.000Z",
+      "source": "voice",
+      "createdAt": "2026-11-27T09:30:00.000Z",
+      "updatedAt": "2026-11-27T09:30:00.000Z"
+    },
+    {
+      "id": "tx_hist_sale_1",
+      "type": "sale",
+      "amount": 2100,
+      "description": "Daily sales",
+      "date": "2026-11-27T13:30:00.000Z",
+      "source": "manual",
+      "createdAt": "2026-11-27T13:30:00.000Z",
+      "updatedAt": "2026-11-27T13:30:00.000Z"
+    },
+    {
+      "id": "tx_hist_exp_1",
+      "type": "expense",
+      "amount": 550,
+      "category": "milk_ingredients",
+      "description": "Milk & supplies",
+      "date": "2026-11-27T02:30:00.000Z",
+      "source": "manual",
+      "createdAt": "2026-11-27T02:30:00.000Z",
+      "updatedAt": "2026-11-27T02:30:00.000Z"
+    },
+    {
+      "id": "tx_hist_sale_2",
+      "type": "sale",
+      "amount": 2350,
+      "description": "Daily sales",
+      "date": "2026-11-26T13:30:00.000Z",
+      "source": "manual",
+      "createdAt": "2026-11-26T13:30:00.000Z",
+      "updatedAt": "2026-11-26T13:30:00.000Z"
+    },
+    {
+      "id": "tx_hist_exp_2",
+      "type": "expense",
+      "amount": 700,
+      "category": "stock_purchase",
+      "description": "Sugar and tea inventory",
+      "date": "2026-11-26T03:30:00.000Z",
+      "source": "manual",
+      "createdAt": "2026-11-26T03:30:00.000Z",
+      "updatedAt": "2026-11-26T03:30:00.000Z"
+    },
+    {
+      "id": "tx_hist_sale_3",
+      "type": "sale",
+      "amount": 1950,
+      "description": "Daily sales",
+      "date": "2026-11-25T13:30:00.000Z",
+      "source": "manual",
+      "createdAt": "2026-11-25T13:30:00.000Z",
+      "updatedAt": "2026-11-25T13:30:00.000Z"
+    },
+    {
+      "id": "tx_hist_exp_3",
+      "type": "expense",
+      "amount": 450,
+      "category": "milk_ingredients",
+      "description": "Milk",
+      "date": "2026-11-25T02:30:00.000Z",
+      "source": "manual",
+      "createdAt": "2026-11-25T02:30:00.000Z",
+      "updatedAt": "2026-11-25T02:30:00.000Z"
+    },
+    {
+      "id": "tx_hist_sale_4",
+      "type": "sale",
+      "amount": 2600,
+      "description": "Daily sales (Festival day)",
+      "date": "2026-11-24T13:30:00.000Z",
+      "source": "manual",
+      "createdAt": "2026-11-24T13:30:00.000Z",
+      "updatedAt": "2026-11-24T13:30:00.000Z"
+    },
+    {
+      "id": "tx_hist_exp_4",
+      "type": "expense",
+      "amount": 800,
+      "category": "milk_ingredients",
+      "description": "Extra milk & spices",
+      "date": "2026-11-24T02:30:00.000Z",
+      "source": "manual",
+      "createdAt": "2026-11-24T02:30:00.000Z",
+      "updatedAt": "2026-11-24T02:30:00.000Z"
+    },
+    {
+      "id": "tx_hist_sale_5",
+      "type": "sale",
+      "amount": 2200,
+      "description": "Daily sales",
+      "date": "2026-11-23T13:30:00.000Z",
+      "source": "manual",
+      "createdAt": "2026-11-23T13:30:00.000Z",
+      "updatedAt": "2026-11-23T13:30:00.000Z"
+    },
+    {
+      "id": "tx_hist_exp_5",
+      "type": "expense",
+      "amount": 500,
+      "category": "milk_ingredients",
+      "description": "Daily milk",
+      "date": "2026-11-23T02:30:00.000Z",
+      "source": "manual",
+      "createdAt": "2026-11-23T02:30:00.000Z",
+      "updatedAt": "2026-11-23T02:30:00.000Z"
+    },
+    {
+      "id": "tx_hist_sale_6",
+      "type": "sale",
+      "amount": 2050,
+      "description": "Daily sales",
+      "date": "2026-11-22T13:30:00.000Z",
+      "source": "manual",
+      "createdAt": "2026-11-22T13:30:00.000Z",
+      "updatedAt": "2026-11-22T13:30:00.000Z"
+    },
+    {
+      "id": "tx_hist_exp_6",
+      "type": "expense",
+      "amount": 480,
+      "category": "milk_ingredients",
+      "description": "Daily milk",
+      "date": "2026-11-22T02:30:00.000Z",
+      "source": "manual",
+      "createdAt": "2026-11-22T02:30:00.000Z",
+      "updatedAt": "2026-11-22T02:30:00.000Z"
+    }
+  ]
+}
